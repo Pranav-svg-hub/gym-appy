@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - GymPlan Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>💪 GymPlan Pro</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/login" class="nav-link">Login</a></li>
+                <li><a href="/register" class="nav-link active">Register</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Create Your Account</h2>
+                    <p>Join us and start your fitness journey today</p>
+                </div>
+                
+                <form id="registerForm" class="auth-form">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Physical Information -->
+                    <div class="form-section">
+                        <h3>Physical Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="13" max="100" required>
+                                <span class="error-message" id="ageError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <span class="error-message" id="genderError"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" name="height" min="100" max="250" required>
+                                <span class="error-message" id="heightError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required>
+                                <span class="error-message" id="weightError"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fitness Information -->
+                    <div class="form-section">
+                        <h3>Fitness Information</h3>
+                        <div class="form-group">
+                            <label for="activityLevel">Activity Level</label>
+                            <select id="activityLevel" name="activityLevel" required>
+                                <option value="">Select Activity Level</option>
+                                <option value="sedentary">Sedentary (Little or no exercise)</option>
+                                <option value="lightly_active">Lightly Active (Light exercise 1-3 days/week)</option>
+                                <option value="moderately_active">Moderately Active (Moderate exercise 3-5 days/week)</option>
+                                <option value="very_active">Very Active (Hard exercise 6-7 days/week)</option>
+                                <option value="extremely_active">Extremely Active (Very hard exercise & physical job)</option>
+                            </select>
+                            <span class="error-message" id="activityLevelError"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="goal">Fitness Goal</label>
+                                <select id="goal" name="goal" required>
+                                    <option value="">Select Goal</option>
+                                    <option value="fat_loss">Fat Loss</option>
+                                    <option value="muscle_gain">Muscle Gain</option>
+                                    <option value="recomposition">Body Recomposition</option>
+                                </select>
+                                <span class="error-message" id="goalError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Experience Level</label>
+                                <select id="experience" name="experience" required>
+                                    <option value="">Select Experience</option>
+                                    <option value="beginner">Beginner (Just starting)</option>
+                                    <option value="intermediate">Intermediate (6+ months of training)</option>
+                                    <option value="advanced">Advanced (2+ years of training)</option>
+                                </select>
+                                <span class="error-message" id="experienceError"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="daysPerWeek">Training Days Per Week</label>
+                            <select id="daysPerWeek" name="daysPerWeek" required>
+                                <option value="">Select Days</option>
+                                <option value="1">1 day</option>
+                                <option value="2">2 days</option>
+                                <option value="3">3 days</option>
+                                <option value="4">4 days</option>
+                                <option value="5">5 days</option>
+                                <option value="6">6 days</option>
+                                <option value="7">7 days</option>
+                            </select>
+                            <span class="error-message" id="daysPerWeekError"></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loader" style="display: none;">Creating Account...</span>
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login">Login here</a></p>
+                </div>
+                
+                <div id="registerAlert" class="alert" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GymPlan Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

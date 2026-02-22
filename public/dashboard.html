@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GymPlan Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>💪 GymPlan Pro</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+                <li><a href="#" id="logoutBtn" class="nav-link">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="userName">User</span>! 👋</h1>
+                <p>Here's your fitness overview and progress</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3 id="currentGoal">Loading...</h3>
+                        <p>Current Goal</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-content">
+                        <h3><span id="currentWeight">--</span> kg</h3>
+                        <p>Current Weight</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 id="currentBMI">--</h3>
+                        <p>BMI</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <h3><span id="dailyCalories">--</span> cal</h3>
+                        <p>Daily Calories</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="dashboard-grid">
+                <!-- Weight Progress Chart -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Weight Progress</h3>
+                        <button class="btn btn-small" id="addWeightBtn">Add Weight</button>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="weightChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Active Plan -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Active Plan</h3>
+                        <button class="btn btn-small" id="generatePlanBtn">Generate New Plan</button>
+                    </div>
+                    <div class="card-content" id="activePlanContent">
+                        <p id="noActivePlan">No active plan. Generate your first personalized plan!</p>
+                    </div>
+                </div>
+
+                <!-- Macro Breakdown -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Daily Macros</h3>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="macroChart" width="400" height="200"></canvas>
+                        <div class="macro-details" id="macroDetails">
+                            <div class="macro-item">
+                                <span class="macro-label">Protein:</span>
+                                <span class="macro-value" id="proteinGrams">--g</span>
+                            </div>
+                            <div class="macro-item">
+                                <span class="macro-label">Carbs:</span>
+                                <span class="macro-value" id="carbsGrams">--g</span>
+                            </div>
+                            <div class="macro-item">
+                                <span class="macro-label">Fats:</span>
+                                <span class="macro-value" id="fatsGrams">--g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="quick-actions">
+                            <button class="btn btn-secondary" id="viewPlansBtn">View All Plans</button>
+                            <button class="btn btn-secondary" id="updateProfileBtn">Update Profile</button>
+                            <button class="btn btn-secondary" id="viewWorkoutBtn">View Workout</button>
+                            <button class="btn btn-secondary" id="viewDietBtn">View Diet Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Weight Modal -->
+    <div id="weightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Weight Entry</h3>
+                <span class="close" id="closeWeightModal">&times;</span>
+            </div>
+            <form id="weightForm">
+                <div class="form-group">
+                    <label for="weightInput">Weight (kg)</label>
+                    <input type="number" id="weightInput" step="0.1" min="30" max="300" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Weight</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GymPlan Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

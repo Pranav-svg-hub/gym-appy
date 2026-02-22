@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GymPlan Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>💪 GymPlan Pro</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="/profile" class="nav-link active">Profile</a></li>
+                <li><a href="#" id="logoutBtn" class="nav-link">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <h1>My Profile</h1>
+                <p>Manage your personal information and fitness preferences</p>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Profile Information -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h3>Personal Information</h3>
+                        <button class="btn btn-small" id="editProfileBtn">Edit</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span id="profileName">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span id="profileEmail">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Age:</label>
+                                <span id="profileAge">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Gender:</label>
+                                <span id="profileGender">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physical Stats -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h3>Physical Stats</h3>
+                        <button class="btn btn-small" id="editStatsBtn">Edit</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>Height:</label>
+                                <span id="profileHeight">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Weight:</label>
+                                <span id="profileWeight">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>BMI:</label>
+                                <span id="profileBMI">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>BMI Category:</label>
+                                <span id="profileBMICategory">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fitness Preferences -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h3>Fitness Preferences</h3>
+                        <button class="btn btn-small" id="editFitnessBtn">Edit</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>Activity Level:</label>
+                                <span id="profileActivityLevel">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Goal:</label>
+                                <span id="profileGoal">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Experience:</label>
+                                <span id="profileExperience">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Training Days/Week:</label>
+                                <span id="profileDaysPerWeek">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fitness Calculations -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h3>Fitness Calculations</h3>
+                        <button class="btn btn-small" id="refreshCalculationsBtn">Refresh</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>BMR:</label>
+                                <span id="profileBMR">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>TDEE:</label>
+                                <span id="profileTDEE">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Daily Calories:</label>
+                                <span id="profileCalories">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Water Intake:</label>
+                                <span id="profileWaterIntake">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weight History -->
+                <div class="profile-card full-width">
+                    <div class="card-header">
+                        <h3>Weight History</h3>
+                        <button class="btn btn-small" id="addWeightBtn">Add Weight</button>
+                    </div>
+                    <div class="card-content">
+                        <div id="weightHistoryContent">
+                            <p>Loading weight history...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h3>Security Settings</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="security-actions">
+                            <button class="btn btn-secondary" id="changePasswordBtn">Change Password</button>
+                            <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Profile</h3>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <form id="editForm">
+                <div id="modalBody">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <span class="close" id="closePasswordModal">&times;</span>
+            </div>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Weight Modal -->
+    <div id="weightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Weight Entry</h3>
+                <span class="close" id="closeWeightModal">&times;</span>
+            </div>
+            <form id="weightForm">
+                <div class="form-group">
+                    <label for="weightInput">Weight (kg)</label>
+                    <input type="number" id="weightInput" step="0.1" min="30" max="300" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Weight</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GymPlan Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>
